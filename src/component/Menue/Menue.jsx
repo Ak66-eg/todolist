@@ -1,0 +1,52 @@
+import './Menue.css'
+import { useContext} from "react"
+import { Val } from "../Subject/Subject"
+
+export default function Menue() {
+  const va=useContext(Val)
+  return (
+    <div className="menueparent" >
+        <div className='head' >
+            <h3>Menue</h3>
+            <div className='setting'><span></span><span></span><span></span></div>
+        </div>
+        <div className='inputparent'>
+          <i className="fa-solid fa-magnifying-glass"></i>
+          <input placeholder='      Search' className='input'  />
+        </div>
+        {/* start tasks */}
+        <div className='menutask' >
+            <h3>Tasks</h3>
+            <div className='minitask' > <i className="fa-solid fa-pen-nib"></i><div className='content' > Upcoming</div>  </div>
+            <div className='minitask' style={{display:'flex',position:'relative'}}> <i className="fa-solid fa-list-check"></i><div className='content' > today     </div><div style={{position:'absolute',left:'80%',backgroundColor:' #d4c7b7',padding:'3px',borderRadius: '5px'}} >{va[2].length}</div>  </div>
+            <div className='minitask' > <i className="fa-solid fa-calendar-days"></i><div className='content' > Calendre</div>  </div>
+            <div className='minitask' > <i className="fa-solid fa-note-sticky"></i><div className='content' > stiky wall</div>  </div>
+        </div>
+        <div className='menutask menulist' >
+            <h3>list</h3>
+            <div className='minitask' ><div className='content color1' > Personal</div>  </div>
+            <div className='minitask' ><div className='content color2' > work</div>  </div>
+            <div className='minitask' > <div className='content color3' > List 1</div>  </div>
+            <div className='minitask' ><button className='content color4' ><i className="fa-solid fa-plus"></i> Add new list</button>  </div>
+        </div>
+        <div className='tag'>
+            <h3>Tags</h3>
+            <div className='minitag' >
+                <span>tag 1</span>
+                <span>tag 2</span>
+                <span>+add tag</span>
+            </div>
+        </div>
+        <div className='footer'>
+          <button className="setting">
+            <i className="fa-solid fa-sliders"></i>
+              setting
+          </button>
+          <button className="signout">
+              <i className="fa-solid fa-right-from-bracket"></i>
+              sign out
+          </button>
+        </div>
+    </div>
+  )
+}

@@ -1,0 +1,13 @@
+.pro{
+    position: absolute;
+    width: 139px;
+    background-color: #208aa3;
+    font-size: 58px;
+    padding: 20px;
+    border-radius: 17px;
+    box-shadow: 3px 5px 28px black;
+    right: -28px;
+    top: -23px;
+    text-align: center;
+    color: white;
+}

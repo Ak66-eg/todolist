@@ -1,0 +1,81 @@
+:root{
+    --main-col:rgb(209, 217, 217);
+}
+
+.subjectparent{
+        width: 45%;
+    height: 100%;
+    /* background-color: rgb(238, 245, 245); */
+    /* border-radius: 10px; */
+    box-sizing: border-box;
+    padding-left: 10px;
+animation: move 1s ease;
+}
+.buttonadd{
+border: 0px solid #00000000;
+    background-color: #edededad;
+    cursor: pointer;
+    width: 100%;
+    text-align: justify;
+    font-size: 15px;
+    color: white;
+    padding: 15px 7px;
+    border-radius: 5px;
+    border-bottom: 1px solid rgb(194 211 211);
+    border-top: 1px solid rgb(194 211 211);
+    /* animation: move 1s ease; */
+}
+@keyframes move {
+    0%{
+        transform: rotate(10deg) scale(.1);
+    }
+    /* 50%{
+        transform: rotate(180deg);
+    } */
+    100%{
+        transform: rotate(360deg) scale(1);
+    }
+}
+@keyframes focus{
+    100%{
+        transform: scale(2.1);
+    }
+}
+.task{
+padding: 8px 31px;
+    background-color: #DCE5F5;
+    margin: 17px 0px;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #29366F;
+    /* animation: focus .1s infinite; */
+    font-weight: bold;
+    box-shadow: 2px 2px 88px #f9f9f9;
+    transition: .3s;
+}
+.task:hover{
+    background-color: #c8d7f1;
+    transform: scale(1.02);
+}
+.minitasks{
+margin-bottom: 10px;
+}
+.adddd{
+padding: 9px;
+    display: flex;
+    gap: 3px;
+    background-color: #5b654403;
+    margin-top: 11px;
+    border: 1px solid #b9baa2;
+    /* box-sizing: border-box; */
+    border-radius: 7px;}
+.adddd input{
+    border-radius: 5px;
+    border: 0px solid;
+}
+.adddd button{
+    width: fit-content;
+    border-radius: 50%;
+    background-color: rgb(8, 167, 8);
+    color: white;
+}
