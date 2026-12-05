@@ -68,8 +68,11 @@ padding: 9px;
     margin-top: 11px;
     border: 1px solid #b9baa2;
     /* box-sizing: border-box; */
-    border-radius: 7px;}
+    border-radius: 7px;
+    position: relative;
+}
 .adddd input{
+    width: 25%;
     border-radius: 5px;
     border: 0px solid;
 }
@@ -78,4 +81,5 @@ padding: 9px;
     border-radius: 50%;
     background-color: rgb(8, 167, 8);
     color: white;
+    width: 25%;
 }

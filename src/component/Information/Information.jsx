@@ -1,19 +1,19 @@
 import "./Information.css"
-import { useContext} from "react"
+import { useContext,useState} from "react"
 import { Val } from "../Subject/Subject"
 
 export default function Information() {
+  const [changdate,setchangdate]=useState(false)
   const va=useContext(Val)
-  // date  6-7
   return (
     <div className="infoparent">
         <h3>Task :</h3>
-        {va[0]&&<p style={{padding:"10PX",backgroundColor:'rgb(97 206 102)',color:'white',borderRadius:'10px',textAlign:"center",position:"absolute",right:"15%"}} >{va[0]?.sub}</p>}
+        {va[0]?<p className="nametask" >{va[0]?.sub}</p>:(<p className="nametask" >  </p>)}
         <div style={{position:"relative",top:"90px"}}>
             <p className="discrip">discription</p>
             <div className="ddd">
               <div className="list" >list:       
-                  <select  style={{backgroundColor:"rgb(97 206 102 / 41%)",border:"0px",borderRadius:"5px",position:"absolute",left:"62px"}} 
+                  <select className="typeselec"  style={{}} 
                   onChange={(e)=>{
                     const ne=[]
                     va[2].map((mm)=>{
@@ -28,22 +28,27 @@ export default function Information() {
                       {va[0]?.type===''&&(<>
                       <option >personal</option>
                       <option >work</option>
-                                          </>
-                                          )}
+                                          </>)}
                   </select>
 
               </div>
-              <div>Due date: 
-                <select>
-                  <option>{va[0]?.date}</option>
-                  <option><input type="date" ></input></option>
-                </select>
-                <input type="date" placeholder={va[0]?.date}></input>
+              <div style={{position:'relative'}} >Due date: 
+                  {va[0]?.date}
+                  {va[0]?.date&&<button className="changebtn" onClick={()=>setchangdate(true)} >chang date</button>}
+                  {changdate&&<input onChange={(e)=>{
+                    const newww=[]
+                    va[2].map((ele)=>{
+                      {ele.id==va[0].id? ele.date=e.target.value:ele}
+                      newww.push(ele)
+                    })
+                    va[3](newww)
+                    setchangdate(false)
+                  }} type="date" ></input>}
                 </div>
             </div>
 
         </div>
-        <button style={{position:"relative",top:"65%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
+        <button style={{position:"relative",top:"50%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
         onClick={()=>{va[3](va[2].filter((e)=>e!==va[0]))
           va[1](null)
         }}>delete</button>

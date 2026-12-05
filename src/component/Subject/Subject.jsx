@@ -1,7 +1,7 @@
 import Information from '../Information/Information'
 import Menue from '../Menue/Menue'
 import './Subject.css'
-import { useState,createContext,useEffect } from 'react'
+import { useState,createContext,useEffect, use } from 'react'
 export const Val=createContext([])
 export default function Subject() {
   const[container,setcontainer]=useState(()=>{const saved=localStorage.getItem('tasks') 
@@ -14,6 +14,8 @@ export default function Subject() {
   const[state,setstate]=useState(false)
   const[selectedtask,setselectedtask]=useState(null)
   const[type,settype]=useState('personal')
+const personal = container.filter((e)=>e.type==='personal')
+const work = container.filter((e)=>e.type==='work')
   useEffect(()=>{
     localStorage.setItem('tasks',JSON.stringify([...container]))
   },[container])
@@ -34,7 +36,7 @@ export default function Subject() {
      }
     // localStorage.clear()   
   return (
-    <Val value={[selectedtask,setselectedtask,container,setcontainer,settype,type,date,setdate]}>
+    <Val value={[selectedtask,setselectedtask,container,setcontainer,settype,type,date,setdate,personal.length,work.length]}>
       <Menue/>
       <div className="subjectparent" >
         <h2 className="Title" >Today {container.length}</h2>
@@ -69,7 +71,10 @@ export default function Subject() {
               
               </div>)}
             )}
-          </div>        
+          </div>    
+          {/* {container.map((e)=>{
+              e.type=='personal'?setpersonal([...personal,e]):setwork([...work,e])
+          })}     */}
       </div>
       <Information/>
     </Val>

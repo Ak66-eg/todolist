@@ -24,3 +24,30 @@
 .list select{
     font-size: 20px;
 }
+.nametask{
+padding: 10PX;
+    background-color: rgb(250 250 250);
+    color: #583e3e;
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    width: 90%;
+    margin: auto;
+    top: 10%;
+}
+.typeselec{
+    background-color:rgb(242, 246, 242);
+    border:0px;
+    border-radius:5px;
+    position:absolute;
+    left:62px;
+}
+/* زر تغيير التاريخ*/
+.changebtn{
+position: relative;
+    left: 15%;
+    padding: 6px;
+    border-radius: 5px;
+    background: #4aa74a;
+    color: white;
+}

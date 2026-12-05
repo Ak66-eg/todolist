@@ -91,7 +91,13 @@
     transform: translateX(50%);
     border-radius: 3px;
 }
-
+.numberof{
+    position:absolute;
+    left:80%;
+    background-color: #a16c2b;
+    padding:3px;
+    border-radius: 5px;
+}
 .menulist div .color1::before {
     background-color: rgb(231, 72, 101);
 }
