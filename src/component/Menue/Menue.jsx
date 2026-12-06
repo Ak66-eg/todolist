@@ -19,19 +19,19 @@ export default function Menue() {
             <h3>Tasks</h3>
             <div className='minitask' > <i className="fa-solid fa-pen-nib"></i><div className='content' > Upcoming</div>  </div>
             <div className='minitask' style={{display:'flex',position:'relative'}}> <i className="fa-solid fa-list-check"></i><div className='content' > today     </div><div style={{}} className='numberof'>{va[2].length}</div>  </div>
-            <div className='minitask' > <i className="fa-solid fa-calendar-days"></i><div className='content' > Calendre</div>  </div>
+            <div className='minitask' > <i className="fa-solid fa-calendar-days"></i><div className='content' > Calendar</div>  </div>
             <div className='minitask' > <i className="fa-solid fa-note-sticky"></i><div className='content' > stiky wall</div>  </div>
         </div>
         <div className='menutask menulist' >
             <h3>list</h3>
             <div className='minitask' >
-              <div className='content color1' > 
+              <div  style={{display:'flex'}} className='content color1' > 
                 Personal 
                 <div className='numberof'>{va[8]}</div>
               </div>  
             </div>
             <div className='minitask' >
-              <div className='content color2' >
+              <div style={{display:'flex'}} className='content color2' >
                 work    
                 <div className='numberof'>{va[9]}</div>
               </div> 

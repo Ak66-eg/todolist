@@ -1,53 +1,95 @@
-.infoparent{
+
+.infoparent {
     width: 27%;
     height: 100%;
-    background-color: rgb(0 0 0 / 39%);
+    background-color: #303F83;
     border-radius: 10px;
     box-sizing: border-box;
-    padding-left: 10px;
+    padding: 15px;
     overflow: auto;
-    color: white;
+    color: #F4F6FF;
 }
-.ddd{
-    padding: 10px;
-}
-.discrip{
-        padding-left: 64px;
-    font-size: 22px;
-    color: #ffffff;
 
+.infoparent h3 {
+    color: #FFFFFF;
 }
-.list{
+
+.ddd {
+    padding: 10px;
+    background-color: rgba(255, 255, 255, .07);
+    border-radius: 10px;
+}
+
+.discrip {
+    padding-left: 20px;
+    font-size: 22px;
+    color: #FFFFFF;
+}
+
+.list {
     margin-bottom: 20px;
-    font-size: 20px;
+    font-size: 18px;
+    color: #F4F6FF;
 }
-.list select{
-    font-size: 20px;
+
+.list select {
+    font-size: 16px;
 }
-.nametask{
-padding: 10PX;
-    background-color: rgb(250 250 250);
-    color: #583e3e;
+
+.nametask {
+    padding: 12px;
+    background-color: #E8ECFA;
+    color: #29366F;
     border-radius: 10px;
     text-align: center;
     position: relative;
     width: 90%;
     margin: auto;
     top: 10%;
+    box-sizing: border-box;
+    font-weight: bold;
 }
-.typeselec{
-    background-color:rgb(242, 246, 242);
-    border:0px;
-    border-radius:5px;
-    position:absolute;
-    left:62px;
-}
-/* زر تغيير التاريخ*/
-.changebtn{
-position: relative;
-    left: 15%;
-    padding: 6px;
+
+.typeselec {
+    background-color: #FFFFFF;
+    color: #252B3B;
+    border: 1px solid #E1E5EF;
     border-radius: 5px;
-    background: #4aa74a;
+    padding: 5px;
+    position: absolute;
+    left: 62px;
+}
+
+.changebtn {
+    position: relative;
+    left: 15%;
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    background-color: #6558D3;
     color: white;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.changebtn:hover {
+    background-color: #5145B5;
+}
+
+.infoparent > button {
+    position: relative;
+    top: 50%;
+    left: 15px;
+    padding: 10px;
+    background-color: #D94B63;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.infoparent > button:hover {
+    background-color: #B9344C;
 }

@@ -10,7 +10,7 @@ export default function Information() {
         <h3>Task :</h3>
         {va[0]?<p className="nametask" >{va[0]?.sub}</p>:(<p className="nametask" >  </p>)}
         <div style={{position:"relative",top:"90px"}}>
-            <p className="discrip">discription</p>
+            <p className="discrip">description</p>
             <div className="ddd">
               <div className="list" >list:       
                   <select className="typeselec"  style={{}} 

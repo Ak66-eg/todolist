@@ -1,18 +1,22 @@
-.appparent{
+
+.appparent {
     width: 90%;
     height: 80vh;
+    min-height: 550px;
     position: relative;
     top: 50px;
     margin: auto;
-    background-color:rgb(79, 100, 223);
-    border-radius: 10px;
+    background-color: #F5F7FC;
+    border-radius: 12px;
     box-sizing: border-box;
     padding: 20px;
     display: flex;
     justify-content: space-between;
-        box-shadow: 2px 3px 40px;
-
+    box-shadow: 0 8px 35px rgba(48, 63, 131, 0.12);
 }
-*{
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+
+* {
+    font-family: 'Lucida Sans', 'Lucida Sans Regular',
+    'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
 }

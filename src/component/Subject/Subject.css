@@ -1,85 +1,123 @@
-:root{
-    --main-col:rgb(209, 217, 217);
+
+:root {
+    --bg-main: #F5F7FC;
+    --bg-content: #FFFFFF;
+    --primary: #6558D3;
+    --primary-hover: #5145B5;
+    --task-card: #E8ECFA;
+    --text-main: #252B3B;
+    --text-secondary: #77809A;
+    --border: #E1E5EF;
 }
 
-.subjectparent{
-        width: 45%;
+.subjectparent {
+    width: 45%;
     height: 100%;
-    /* background-color: rgb(238, 245, 245); */
-    /* border-radius: 10px; */
+    background-color: var(--bg-main);
     box-sizing: border-box;
-    padding-left: 10px;
-animation: move 1s ease;
+    padding: 10px;
+    color: var(--text-main);
+    animation: move 1s ease;
 }
-.buttonadd{
-border: 0px solid #00000000;
-    background-color: #edededad;
+
+/* Add task button */
+.buttonadd {
+    border: none;
+    background-color: var(--primary);
     cursor: pointer;
     width: 100%;
     text-align: justify;
     font-size: 15px;
     color: white;
     padding: 15px 7px;
-    border-radius: 5px;
-    border-bottom: 1px solid rgb(194 211 211);
-    border-top: 1px solid rgb(194 211 211);
-    /* animation: move 1s ease; */
+    border-radius: 7px;
+    transition: .3s;
 }
+
+.buttonadd:hover {
+    background-color: var(--primary-hover);
+}
+
+/* Main animation */
 @keyframes move {
-    0%{
+    0% {
         transform: rotate(10deg) scale(.1);
     }
-    /* 50%{
-        transform: rotate(180deg);
-    } */
-    100%{
+
+    100% {
         transform: rotate(360deg) scale(1);
     }
 }
-@keyframes focus{
-    100%{
+
+@keyframes focus {
+    100% {
         transform: scale(2.1);
     }
 }
-.task{
-padding: 8px 31px;
-    background-color: #DCE5F5;
-    margin: 17px 0px;
-    border-radius: 5px;
+
+/* Task cards */
+.task {
+    padding: 8px 31px;
+    background-color: var(--task-card);
+    margin: 17px 0;
+    border-radius: 7px;
     cursor: pointer;
     color: #29366F;
-    /* animation: focus .1s infinite; */
     font-weight: bold;
-    box-shadow: 2px 2px 88px #f9f9f9;
+    box-shadow: 0 3px 12px rgba(48, 63, 131, .07);
     transition: .3s;
 }
-.task:hover{
-    background-color: #c8d7f1;
+
+.task:hover {
+    background-color: #D3DCF3;
     transform: scale(1.02);
 }
-.minitasks{
-margin-bottom: 10px;
+
+.minitasks {
+    margin-bottom: 10px;
 }
-.adddd{
-padding: 9px;
+
+/* Add task form */
+.adddd {
+    padding: 9px;
     display: flex;
-    gap: 3px;
-    background-color: #5b654403;
+    gap: 6px;
+    background-color: var(--bg-content);
     margin-top: 11px;
-    border: 1px solid #b9baa2;
-    /* box-sizing: border-box; */
+    border: 1px solid var(--border);
     border-radius: 7px;
     position: relative;
 }
-.adddd input{
+
+.adddd input,
+.adddd select {
+    min-width: 0;
     width: 25%;
     border-radius: 5px;
-    border: 0px solid;
+    border: 1px solid var(--border);
+    padding: 5px;
+    background-color: white;
+    color: var(--text-main);
+    box-sizing: border-box;
 }
-.adddd button{
-    width: fit-content;
+
+.adddd input:focus,
+.adddd select:focus {
+    outline: 1px solid var(--primary);
+    border-color: var(--primary);
+}
+
+.adddd button {
+    width: 30px;
+    min-width: 30px;
     border-radius: 50%;
-    background-color: rgb(8, 167, 8);
+    border: none;
+    background-color: var(--primary);
     color: white;
-    width: 25%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.adddd button:hover {
+    background-color: var(--primary-hover);
 }

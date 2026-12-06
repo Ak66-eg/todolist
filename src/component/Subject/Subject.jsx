@@ -1,7 +1,7 @@
 import Information from '../Information/Information'
 import Menue from '../Menue/Menue'
 import './Subject.css'
-import { useState,createContext,useEffect, use } from 'react'
+import { useState,createContext,useEffect} from 'react'
 export const Val=createContext([])
 export default function Subject() {
   const[container,setcontainer]=useState(()=>{const saved=localStorage.getItem('tasks') 
@@ -50,7 +50,7 @@ const work = container.filter((e)=>e.type==='work')
               <option >personal</option>
               <option >work</option>
           </select>
-          {sub&&date&&type?<button onClick={addtask} ><i class="fa-solid fa-plus"></i></button>:<div>complete data</div>}
+          {sub&&date&&type?<button onClick={addtask} ><i class="fa-solid fa-plus"></i></button>:<button style={{backgroundColor:"red"}} ><i class="fa-solid fa-plus"></i></button>}
         </div>)}
           <div> 
             <select onChange={(e)=>setshow(e.target.value)}>
