@@ -4,28 +4,31 @@ import { Val } from "../Subject/Subject"
 
 export default function Information() {
   const [changdate,setchangdate]=useState(false)
-  const va=useContext(Val)
+  const {selectedtask,setselectedtask,container,setcontainer}=useContext(Val)
   return (
     <div className="infoparent">
         <h3>Task :</h3>
-        {va[0]?<p className="nametask" >{va[0]?.sub}</p>:(<p className="nametask" >  </p>)}
+        {selectedtask?<p className="nametask" >{selectedtask?.sub}</p>:(<p className="nametask" >  </p>)}
         <div style={{position:"relative",top:"90px"}}>
             <p className="discrip">description</p>
             <div className="ddd">
               <div className="list" >list:       
-                  <select className="typeselec"  style={{}} 
+                  <select className="typeselec" 
+
                   onChange={(e)=>{
-                    const ne=[]
-                    va[2].map((mm)=>{
-                      mm.id===va[0].id ? mm.type=e.target.value:va[3][mm]
-                      ne.push(mm)
+                    const ne=container.map((mm)=>{
+                      if(mm.id==selectedtask.id){return {...mm ,type:e.target.value}}
+                      return mm
                   })
-                  va[3](ne)}
+                    
+                  setcontainer(ne)
+                  setselectedtask(ne.find(n=>n.id==selectedtask.id))
+                }
                   }>
-                      <option > {va[0]?.type}</option>
-                      {va[0]?.type==='work'&&<option >personal</option>}
-                      {va[0]?.type==='personal'&&<option >work</option>}
-                      {va[0]?.type===''&&(<>
+                      <option > {selectedtask?.type}</option>
+                      {selectedtask?.type==='work'&&<option >personal</option>}
+                      {selectedtask?.type==='personal'&&<option >work</option>}
+                      {selectedtask?.type===''&&(<>
                       <option >personal</option>
                       <option >work</option>
                                           </>)}
@@ -33,15 +36,16 @@ export default function Information() {
 
               </div>
               <div style={{position:'relative'}} >Due date: 
-                  {va[0]?.date}
-                  {va[0]?.date&&<button className="changebtn" onClick={()=>setchangdate(true)} >chang date</button>}
+                  {selectedtask?.date}
+                  {selectedtask?.date&&<button className="changebtn" onClick={()=>setchangdate(true)} >chang date</button>}
                   {changdate&&<input onChange={(e)=>{
-                    const newww=[]
-                    va[2].map((ele)=>{
-                      {ele.id==va[0].id? ele.date=e.target.value:ele}
-                      newww.push(ele)
+                    const newww=container.map((ele)=>{
+                      if(ele.id==selectedtask.id){return {...ele,date:e.target.value}}
+                      return ele
                     })
-                    va[3](newww)
+                    
+                    setcontainer(newww)
+                    setselectedtask(newww.find(m=>m.id==selectedtask.id))
                     setchangdate(false)
                   }} type="date" ></input>}
                 </div>
@@ -49,8 +53,8 @@ export default function Information() {
 
         </div>
         <button style={{position:"relative",top:"50%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
-        onClick={()=>{va[3](va[2].filter((e)=>e!==va[0]))
-          va[1](null)
+        onClick={()=>{setcontainer(container.filter((e)=>e.id!==selectedtask.id))
+          setselectedtask(null)
         }}>delete</button>
     </div>
   )

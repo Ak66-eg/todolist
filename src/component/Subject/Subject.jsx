@@ -2,7 +2,7 @@ import Information from '../Information/Information'
 import Menue from '../Menue/Menue'
 import './Subject.css'
 import { useState,createContext,useEffect} from 'react'
-export const Val=createContext([])
+export const Val=createContext(null)
 export default function Subject() {
   const[container,setcontainer]=useState(()=>{const saved=localStorage.getItem('tasks') 
                                               return saved?JSON.parse(saved):[]
@@ -36,7 +36,7 @@ const work = container.filter((e)=>e.type==='work')
      }
     // localStorage.clear()   
   return (
-    <Val value={[selectedtask,setselectedtask,container,setcontainer,settype,type,date,setdate,personal.length,work.length]}>
+    <Val value={{selectedtask,setselectedtask,container,setcontainer,settype,type,date,setdate,personalcount:personal.length,workcount:work.length}}>
       <Menue/>
       <div className="subjectparent" >
         <h2 className="Title" >Today {container.length}</h2>

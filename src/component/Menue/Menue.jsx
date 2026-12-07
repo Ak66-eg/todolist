@@ -1,9 +1,10 @@
 import './Menue.css'
-import { useContext} from "react"
+import { useContext,useMemo} from "react"
 import { Val } from "../Subject/Subject"
 
 export default function Menue() {
-  const va=useContext(Val)
+  const {container,personalcount,workcount}=useContext(Val)
+  useMemo(()=>,[])
   return (
     <div className="menueparent" >
         <div className='head' >
@@ -14,11 +15,10 @@ export default function Menue() {
           <i className="fa-solid fa-magnifying-glass"></i>
           <input placeholder='      Search' className='input'  />
         </div>
-        {/* start tasks */}
         <div className='menutask' >
             <h3>Tasks</h3>
             <div className='minitask' > <i className="fa-solid fa-pen-nib"></i><div className='content' > Upcoming</div>  </div>
-            <div className='minitask' style={{display:'flex',position:'relative'}}> <i className="fa-solid fa-list-check"></i><div className='content' > today     </div><div style={{}} className='numberof'>{va[2].length}</div>  </div>
+            <div className='minitask' style={{display:'flex',position:'relative'}}> <i className="fa-solid fa-list-check"></i><div className='content' > today     </div><div style={{}} className='numberof'>{container.length}</div>  </div>
             <div className='minitask' > <i className="fa-solid fa-calendar-days"></i><div className='content' > Calendar</div>  </div>
             <div className='minitask' > <i className="fa-solid fa-note-sticky"></i><div className='content' > stiky wall</div>  </div>
         </div>
@@ -27,13 +27,13 @@ export default function Menue() {
             <div className='minitask' >
               <div  style={{display:'flex'}} className='content color1' > 
                 Personal 
-                <div className='numberof'>{va[8]}</div>
+                <div className='numberof'>{personalcount}</div>
               </div>  
             </div>
             <div className='minitask' >
               <div style={{display:'flex'}} className='content color2' >
                 work    
-                <div className='numberof'>{va[9]}</div>
+                <div className='numberof'>{workcount}</div>
               </div> 
             </div>
             <div className='minitask' > <div className='content color3' > List 1</div>  </div>
