@@ -1,13 +1,12 @@
 import "./Information.css"
 import { useContext,useState} from "react"
 import { Selecteed } from "../Subject/Subject"
-
 export default function Information() {
   const [changdate,setchangdate]=useState(false)
   const {selectedtask,setselectedtask,container,setcontainer}=useContext(Selecteed)
   return (
     <div className="infoparent">
-      <h3>Master Version</h3>
+<h3>My Final Version</h3>
         <h3>Task :</h3>
         {selectedtask?<p className="nametask" >{selectedtask?.sub}</p>:(<p className="nametask" >  </p>)}
         {selectedtask&&(       <div style={{position:"relative",top:"90px"}}>
