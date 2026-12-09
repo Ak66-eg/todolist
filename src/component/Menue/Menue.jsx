@@ -1,10 +1,9 @@
 import './Menue.css'
-import { useContext,useMemo} from "react"
-import { Val } from "../Subject/Subject"
+import React, { useContext} from "react"
+import { Men } from "../Subject/Subject"
 
-export default function Menue() {
-  const {container,personalcount,workcount}=useContext(Val)
-  useMemo(()=>,[])
+const child=React.memo( function Menue() {
+  const {container,personalcount,workcount}=useContext(Men)
   return (
     <div className="menueparent" >
         <div className='head' >
@@ -59,4 +58,5 @@ export default function Menue() {
         </div>
     </div>
   )
-}
+})
+export default child

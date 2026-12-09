@@ -1,8 +1,9 @@
 import Information from '../Information/Information'
 import Menue from '../Menue/Menue'
 import './Subject.css'
-import { useState,createContext,useEffect} from 'react'
-export const Val=createContext(null)
+import { useState,createContext,useEffect,useMemo} from 'react'
+export const Men=createContext(null)
+export const Selecteed=createContext(null)
 export default function Subject() {
   const[container,setcontainer]=useState(()=>{const saved=localStorage.getItem('tasks') 
                                               return saved?JSON.parse(saved):[]
@@ -14,10 +15,13 @@ export default function Subject() {
   const[state,setstate]=useState(false)
   const[selectedtask,setselectedtask]=useState(null)
   const[type,settype]=useState('personal')
-const personal = container.filter((e)=>e.type==='personal')
-const work = container.filter((e)=>e.type==='work')
+const personal =useMemo(()=>container.filter((e)=>e.type==='personal'),[container]) 
+const work =useMemo(()=>container.filter((e)=>e.type==='work'),[container]) 
+const menvalue=useMemo(()=>({container,personalcount:personal.length,workcount:work.length}),[container])
+const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselectedtask}),[container,selectedtask])
+
   useEffect(()=>{
-    localStorage.setItem('tasks',JSON.stringify([...container]))
+    localStorage.setItem('tasks',JSON.stringify(container))
   },[container])
   function addtask(){
     const informatio={
@@ -27,16 +31,20 @@ const work = container.filter((e)=>e.type==='work')
       "date":date,
       "type":type
     }
-
     setcontainer([...container,informatio])
     setsub('')
     settimee('')
     setdate('')
-    settype('')
+    settype('personal')
      }
     // localStorage.clear()   
+    const filtered=useMemo(()=>{
+      if(show==='all')return container
+      return container.filter((ele)=> ele.type===show) 
+    },[container,show])
   return (
-    <Val value={{selectedtask,setselectedtask,container,setcontainer,settype,type,date,setdate,personalcount:personal.length,workcount:work.length}}>
+    <Men value={menvalue}>
+    <Selecteed value={Selecteedvalue}> 
       <Menue/>
       <div className="subjectparent" >
         <h2 className="Title" >Today {container.length}</h2>
@@ -50,7 +58,7 @@ const work = container.filter((e)=>e.type==='work')
               <option >personal</option>
               <option >work</option>
           </select>
-          {sub&&date&&type?<button onClick={addtask} ><i class="fa-solid fa-plus"></i></button>:<button style={{backgroundColor:"red"}} ><i class="fa-solid fa-plus"></i></button>}
+          {sub&&date&&type?<button onClick={addtask} ><i className="fa-solid fa-plus"></i></button>:<button onClick={(e)=>e.preventDefault()} style={{backgroundColor:"red"}} ><i class="fa-solid fa-plus"></i></button>}
         </div>)}
           <div> 
             <select onChange={(e)=>setshow(e.target.value)}>
@@ -59,9 +67,7 @@ const work = container.filter((e)=>e.type==='work')
               <option>personal</option>
             </select>
             {      
-            (show==='all'?container : container.filter(
-              (ele)=> ele.type===show
-            )).map(
+             filtered.map(
               (ele)=>{return(<div key={ele.id} onClick={()=>setselectedtask(ele)} className='task ' >
               <div className='minitasks' >{ele.sub}</div>
               <div style={{display:'flex',justifyContent:'space-between'}}>
@@ -72,10 +78,8 @@ const work = container.filter((e)=>e.type==='work')
               </div>)}
             )}
           </div>    
-          {/* {container.map((e)=>{
-              e.type=='personal'?setpersonal([...personal,e]):setwork([...work,e])
-          })}     */}
       </div>
       <Information/>
-    </Val>
+      </Selecteed>
+    </Men>
   )}

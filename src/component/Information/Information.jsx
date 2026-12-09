@@ -1,15 +1,15 @@
 import "./Information.css"
 import { useContext,useState} from "react"
-import { Val } from "../Subject/Subject"
+import { Selecteed } from "../Subject/Subject"
 
 export default function Information() {
   const [changdate,setchangdate]=useState(false)
-  const {selectedtask,setselectedtask,container,setcontainer}=useContext(Val)
+  const {selectedtask,setselectedtask,container,setcontainer}=useContext(Selecteed)
   return (
     <div className="infoparent">
         <h3>Task :</h3>
         {selectedtask?<p className="nametask" >{selectedtask?.sub}</p>:(<p className="nametask" >  </p>)}
-        <div style={{position:"relative",top:"90px"}}>
+        {selectedtask&&(       <div style={{position:"relative",top:"90px"}}>
             <p className="discrip">description</p>
             <div className="ddd">
               <div className="list" >list:       
@@ -17,7 +17,7 @@ export default function Information() {
 
                   onChange={(e)=>{
                     const ne=container.map((mm)=>{
-                      if(mm.id==selectedtask.id){return {...mm ,type:e.target.value}}
+                      if(mm.id===selectedtask.id){return {...mm ,type:e.target.value}}
                       return mm
                   })
                     
@@ -40,22 +40,23 @@ export default function Information() {
                   {selectedtask?.date&&<button className="changebtn" onClick={()=>setchangdate(true)} >chang date</button>}
                   {changdate&&<input onChange={(e)=>{
                     const newww=container.map((ele)=>{
-                      if(ele.id==selectedtask.id){return {...ele,date:e.target.value}}
+                      if(ele.id===selectedtask.id){return {...ele,date:e.target.value}}
                       return ele
                     })
                     
                     setcontainer(newww)
-                    setselectedtask(newww.find(m=>m.id==selectedtask.id))
+                    setselectedtask(newww.find(m=>m.id===selectedtask.id))
                     setchangdate(false)
                   }} type="date" ></input>}
                 </div>
             </div>
 
-        </div>
-        <button style={{position:"relative",top:"50%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
+        </div>)}
+ 
+        {selectedtask&&<button style={{position:"relative",top:"50%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
         onClick={()=>{setcontainer(container.filter((e)=>e.id!==selectedtask.id))
           setselectedtask(null)
-        }}>delete</button>
+        }}>delete</button>}
     </div>
   )
 }
