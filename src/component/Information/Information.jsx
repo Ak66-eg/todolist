@@ -7,6 +7,7 @@ export default function Information() {
   const {selectedtask,setselectedtask,container,setcontainer}=useContext(Selecteed)
   return (
     <div className="infoparent">
+      <h3>Master Version</h3>
         <h3>Task :</h3>
         {selectedtask?<p className="nametask" >{selectedtask?.sub}</p>:(<p className="nametask" >  </p>)}
         {selectedtask&&(       <div style={{position:"relative",top:"90px"}}>
