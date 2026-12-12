@@ -20,3 +20,8 @@
     'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     box-sizing: border-box;
 }
+@media(max-width:422px){
+.appparent{
+    width: 100%;
+}
+}

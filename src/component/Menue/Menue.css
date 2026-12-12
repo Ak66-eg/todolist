@@ -218,3 +218,8 @@
 .footer .signout:hover {
     color: #BDB3FF;
 }
+@media(max-width:422px){
+    .menueparent{
+        display: none;
+    }
+}

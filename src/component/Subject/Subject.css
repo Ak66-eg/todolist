@@ -135,3 +135,31 @@
 .green{
     background-color: green;
 }
+@media(max-width:422px){
+    .subjectparent{
+        width: 50%;;
+    }
+    .adddd{
+        display: block;
+        width: 100%;
+    }
+    .adddd input{
+        display: block;
+        width: 100%;
+    }
+    .adddd select{
+        display: block;
+        width: 100%;
+    }
+    .adddd button{
+        display: block;
+        /* width: 100%; */
+    }
+    .buttonadd{
+        font-size: 10px;
+    }
+    .task{
+        font-size: 10px;
+        padding: 8px 3px;
+    }
+}

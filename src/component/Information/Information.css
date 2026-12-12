@@ -93,3 +93,8 @@
 .infoparent > button:hover {
     background-color: #B9344C;
 }
+@media(max-width:422px){
+    .infoparent{
+        width: 50%;
+    }
+}
