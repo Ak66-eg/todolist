@@ -121,3 +121,17 @@
 .adddd button:hover {
     background-color: var(--primary-hover);
 }
+.spancolor{
+    width: 12px;
+    height: 10px;
+    display: inline-block;
+    padding-left: 10px;
+    position: relative;
+    left: -4px;
+}
+.red{
+    background-color: red;
+}
+.green{
+    background-color: green;
+}

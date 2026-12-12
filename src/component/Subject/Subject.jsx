@@ -72,7 +72,7 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
               <div className='minitasks' >{ele.sub}</div>
               <div style={{display:'flex',justifyContent:'space-between'}}>
                   {ele.date&&<div><i style={{color:"#00000085"}} className="fa-regular fa-calendar-days"></i>  {ele.date}</div>}
-                  <div>{ele.type} </div>
+                  <div><span  className={`spancolor ${ele.type === 'personal' ? 'red' : 'green'}`} ></span>{ele.type} </div>
               </div>
               
               </div>)}
