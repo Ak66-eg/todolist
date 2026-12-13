@@ -1,7 +1,7 @@
 import Information from '../Information/Information'
 import Menue from '../Menue/Menue'
 import './Subject.css'
-import { useState,createContext,useEffect,useMemo} from 'react'
+import { useState,createContext,useEffect,useMemo,useCallback} from 'react'
 export const Men=createContext(null)
 export const Selecteed=createContext(null)
 export default function Subject() {
@@ -20,6 +20,18 @@ const work =useMemo(()=>container.filter((e)=>e.type==='work'),[container])
 const menvalue=useMemo(()=>({container,personalcount:personal.length,workcount:work.length}),[container])
 const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselectedtask}),[container,selectedtask])
 
+  const edit=useCallback((m,ty)=>{
+        console.log(m.target.checked)
+        const newww=container.map((ele)=>{
+          if(ele.id==m.target.id){
+            return {...ele, [ty] :(m.target.checked)}
+          }
+          return ele
+})
+    setcontainer(newww)  
+  },[container]) 
+
+
   useEffect(()=>{
     localStorage.setItem('tasks',JSON.stringify(container))
   },[container])
@@ -29,7 +41,8 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
       'sub': sub,
       'time': timee,
       "date":date,
-      "type":type
+      "type":type,
+      'done':false
     }
     setcontainer([...container,informatio])
     setsub('')
@@ -70,7 +83,7 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
              filtered.map(
               (ele)=>{return(<div key={ele.id} onClick={()=>setselectedtask(ele)} className='task ' >
                 <div className='bigcheck'  >
-                    <input type='checkbox'  className='check'></input>
+                    <input id={`${ele.id}`} type='checkbox' checked={ele.done} onChange={(e)=>edit(e,'done')} className='check'></input>
                     <div className='minitasks' >{ele.sub}</div>
                 </div>
               <div style={{display:'flex',justifyContent:'space-between'}}>
