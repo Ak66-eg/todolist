@@ -8,6 +8,7 @@
     padding: 15px;
     overflow: auto;
     color: #F4F6FF;
+    font-size: 10px;
 }
 
 .infoparent h3 {
@@ -96,5 +97,14 @@
 @media(max-width:422px){
     .infoparent{
         width: 50%;
+    }
+    .discrip{
+        font-size: 15px;
+    }
+    .list{
+        font-size: 15px;
+    }
+    .typeselec{
+        font-size: 15px;
     }
 }

@@ -20,7 +20,6 @@ export default function Information() {
 
   return (
     <div className="infoparent">
-<h3>My Final Version</h3>
         <h3>Task :</h3>
         {selectedtask&&<p className="nametask" >{selectedtask?.sub}</p>}
         {selectedtask&&(       <div style={{position:"relative",top:"90px"}}>
