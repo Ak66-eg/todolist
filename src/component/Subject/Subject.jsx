@@ -69,7 +69,10 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
             {      
              filtered.map(
               (ele)=>{return(<div key={ele.id} onClick={()=>setselectedtask(ele)} className='task ' >
-              <div className='minitasks' >{ele.sub}</div>
+                <div className='bigcheck'  >
+                    <input type='checkbox'  className='check'></input>
+                    <div className='minitasks' >{ele.sub}</div>
+                </div>
               <div style={{display:'flex',justifyContent:'space-between'}}>
                   {ele.date&&<div><i style={{color:"#00000085"}} className="fa-regular fa-calendar-days"></i>  {ele.date}</div>}
                   <div><span  className={`spancolor ${ele.type === 'personal' ? 'red' : 'green'}`} ></span>{ele.type} </div>

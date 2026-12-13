@@ -67,7 +67,20 @@
     box-shadow: 0 3px 12px rgba(48, 63, 131, .07);
     transition: .3s;
 }
+.task:has(.check:checked){
+color: #29366f78;
+text-decoration: line-through;
+}
+.check {
+        position: relative;
+    top: -4px;
+    width: 4%;
+    margin-right: 10px;
 
+}
+.bigcheck{
+    display: flex;
+}
 .task:hover {
     background-color: #D3DCF3;
     transform: scale(1.02);
