@@ -1,5 +1,5 @@
 import "./Information.css"
-import { useContext,useState,useCallback} from "react"
+import { useContext,useState,useCallback, useEffect} from "react"
 import { Selecteed } from "../Subject/Subject"
 export default function Information() {
   const [changdate,setchangdate]=useState(false)
@@ -17,7 +17,6 @@ export default function Information() {
     setchangdate(false)
   }
   },[selectedtask,container]) 
-
   return (
     <div className="infoparent">
         <h3>Task :</h3>
