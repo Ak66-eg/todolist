@@ -62,7 +62,7 @@ const [info,setinfo]=useState(false)
       <div className="subjectparent" onClick={()=>{
         
         setselectedtask(null)}} >
-        <h2 className="Title" >Today  My love Hagora{container.length}</h2>
+        <h2 className="Title" >Today {container.length}</h2>
         <button onClick={()=>setstate(!state)} className='buttonadd' >+ Add new tasks</button>
         {state&&(<div className='adddd'>
           <input value={sub} onChange={(e)=>setsub(e.target.value)} type='text' placeholder='subject' ></input>
