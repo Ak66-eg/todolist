@@ -1,5 +1,5 @@
 import "./Information.css"
-import { useContext,useState,useCallback, useEffect} from "react"
+import { useContext,useState,useCallback} from "react"
 import { Selecteed } from "../Subject/Subject"
 export default function Information() {
   const [changdate,setchangdate]=useState(false)
@@ -21,7 +21,7 @@ export default function Information() {
     <div className="infoparent">
         <h3>Task :</h3>
         {selectedtask&&<p className="nametask" >{selectedtask?.sub}</p>}
-        {selectedtask&&(       <div style={{position:"relative",top:"90px"}}>
+        {selectedtask&&(       <div  style={{position:"relative",top:"90px"}}>
             <p className="discrip">description</p>
             <div className="ddd">
               <div className="list" >list:       
@@ -46,7 +46,7 @@ export default function Information() {
 
         </div>)}
  
-        {selectedtask&&<button style={{position:"relative",top:"50%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
+        {selectedtask&&<button style={{position:"relative",top:"40%",left:"15px",padding:"10px",backgroundColor:"red",color:"white",borderRadius:'10px',fontSize:"20px"}} 
         onClick={()=>{setcontainer(container.filter((e)=>e.id!==selectedtask.id))
           setselectedtask(null)
         }}>delete</button>}

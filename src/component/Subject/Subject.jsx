@@ -19,7 +19,7 @@ const personal =useMemo(()=>container.filter((e)=>e.type==='personal'),[containe
 const work =useMemo(()=>container.filter((e)=>e.type==='work'),[container]) 
 const menvalue=useMemo(()=>({container,personalcount:personal.length,workcount:work.length}),[container])
 const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselectedtask}),[container,selectedtask])
-
+const [info,setinfo]=useState(false)
   const edit=useCallback((m,ty)=>{
         console.log(m.target.checked)
         const newww=container.map((ele)=>{
@@ -59,7 +59,9 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
     <Men value={menvalue}>
     <Selecteed value={Selecteedvalue}> 
       <Menue/>
-      <div className="subjectparent" >
+      <div className="subjectparent" onClick={()=>{
+        
+        setselectedtask(null)}} >
         <h2 className="Title" >Today {container.length}</h2>
         <button onClick={()=>setstate(!state)} className='buttonadd' >+ Add new tasks</button>
         {state&&(<div className='adddd'>
@@ -80,8 +82,10 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
               <option>personal</option>
             </select>
             {      
-             filtered.map(
-              (ele)=>{return(<div key={ele.id} onClick={()=>setselectedtask(ele)} className='task ' >
+            filtered.map(
+              (ele)=>{return(<div key={ele.id} onClick={(e)=>{setselectedtask(ele)
+                e.stopPropagation()}
+              } className='task ' >
                 <div className='bigcheck'  >
                     <input id={`${ele.id}`} type='checkbox' checked={ele.done} onChange={(e)=>edit(e,'done')} className='check'></input>
                     <div className='minitasks' >{ele.sub}</div>
@@ -95,7 +99,7 @@ const Selecteedvalue=useMemo(()=>({container,setcontainer,selectedtask,setselect
             )}
           </div>    
       </div>
-      <Information/>
+      <Information />
       </Selecteed>
     </Men>
   )}

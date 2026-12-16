@@ -150,7 +150,7 @@ text-decoration: line-through;
 }
 @media(max-width:422px){
     .subjectparent{
-        width: 50%;;
+        width: 100%;;
     }
     .adddd{
         display: block;
@@ -174,5 +174,8 @@ text-decoration: line-through;
     .task{
         font-size: 10px;
         padding: 8px 3px;
+    }
+    .infoselect{
+        display: none;
     }
 }

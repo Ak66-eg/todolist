@@ -33,9 +33,9 @@
     color: #F4F6FF;
 }
 
-.list select {
+/* .list select {
     font-size: 16px;
-}
+} */
 
 .nametask {
     padding: 12px;
@@ -97,7 +97,17 @@
 }
 @media(max-width:422px){
     .infoparent{
+        display: none;
+        position: absolute;
+        left: 50%;
         width: 50%;
+        opacity: .7;
+        top: 0%;
+        /* display: none; */
+        /* width: 50%; */
+    }
+    .infoparent:has(.nametask){
+         display: block;
     }
     .discrip{
         font-size: 15px;
@@ -106,6 +116,9 @@
         font-size: 15px;
     }
     .typeselec{
-        font-size: 15px;
+        font-size: 13px;
+    }
+    .changebtn{
+        margin-top: 5px;
     }
 }
